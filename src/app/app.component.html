@@ -1,0 +1,304 @@
+<!-- 🌸 Top Info Bar -->
+<div class="col-lg-12" style="background-color: black;">
+  <div class="topbar header-top" [class.hide]="isScrolled">
+    <div
+      class="container d-flex justify-content-between align-items-center flex-wrap">
+      <!-- Left Side: Contact Info -->
+      <div class="contact-info">
+        <i class="bi bi-telephone"></i> +91 98765 43210 &nbsp; | &nbsp;
+        <i class="bi bi-envelope"></i> hello@weddingtheme.com
+      </div>
+
+      <!-- Right Side: Social Icons -->
+      <div class="social-links">
+        <a href="https://facebook.com" target="_blank"><i
+            class="bi bi-facebook"></i></a>
+        <a href="https://instagram.com" target="_blank"><i
+            class="bi bi-instagram"></i></a>
+        <a href="https://www.linkedin.com" target="_blank"><i
+            class="bi bi-linkedin"></i></a>
+        <a href="https://twitter.com" target="_blank"><i
+            class="bi bi-twitter"></i></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 🌺 Navigation Bar -->
+  <nav class="sub-nav" [class.fixed]="isScrolled">
+    <div
+      class="container d-flex justify-content-between align-items-center flex-wrap">
+      <a class="contact-info brand-name" routerLink="/">
+        <span class="brand-wedding">Wedding</span>
+        <span class="brand-event">Event</span>
+      </a>
+
+      <ul class="social-links">
+        <a href="#home" class="text-overanim"
+          [class.active]="activeSection === 'home'">Home</a>
+        <a href="#about" class="text-overanim"
+          [class.active]="activeSection === 'about'">About Us</a>
+        <a href="#gallery" class="text-overanim"
+          [class.active]="activeSection === 'gallery'">Photo Gallery</a>
+        <a href="#amenities" class="text-overanim"
+          [class.active]="activeSection === 'amenities'">Amenities</a>
+        <a href="#insurance" class="text-overanim"
+          [class.active]="activeSection === 'insurance'">Insurance Coverage</a>
+        <a href="#history" class="text-overanim"
+          [class.active]="activeSection === 'history'">Our History</a>
+        <a href="#book" class="btn-book"
+          [class.active]="activeSection === 'book'">Book With Us</a>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ✅ Scrollable Sections -->
+  <div id="home" class="section home-section">
+    <div class="overlay">
+      <div class="content">
+        <h1 class="home-title">Welcome to Our Wedding Theme</h1>
+        <p class="home-subtitle">Where Dreams Become Beautiful Memories</p>
+        <button class="book-btn" (click)="scrollToSection('book')">Book With
+          Us</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ About Us -->
+  <div id="about" class="section about-section">
+    <div class="about-content">
+      <div class="about-left">
+        <h2>About Us</h2>
+        <p>We specialize in turning dream celebrations into timeless memories
+          with creative design and planning.</p>
+        <p>From floral decor to lighting, music, and cuisine, we make your day
+          unforgettable.</p>
+      </div>
+
+      <div class="about-center">
+        <img [src]="currentImage" alt="Wedding Moment" class="about-image" />
+      </div>
+
+      <div class="about-right">
+        <h3>Our Mission</h3>
+        <p>To bring your fairy-tale wedding to life with creativity and
+          care.</p>
+        <ul>
+          <li>💐 Personalized decor themes</li>
+          <li>🎶 Music & entertainment</li>
+          <li>🍽️ Premium catering</li>
+          <li>📸 Professional photography</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Photo Gallery -->
+  <div id="gallery" class="section gallery-section">
+    <h2 class="text-center mb-4">Photo Gallery</h2>
+    <p class="text-center mb-5">Beautiful moments from our events.</p>
+
+    <div class="gallery-grid">
+      <!-- Show only limited photos initially -->
+      <div
+        class="gallery-item"
+        *ngFor="let img of visibleImages; trackBy: trackByIndex">
+        <img [src]="img" alt="Wedding photo" />
+      </div>
+    </div>
+
+    <!-- Show More / Show Less button -->
+    <div class="text-center mt-4">
+      <button class="btn-showmore" (click)="toggleShowMore()">
+        {{ showAll ? 'Show Less' : 'Show More' }}
+      </button>
+    </div>
+  </div>
+
+  <!-- ✅ Amenities -->
+  <div
+    class="amenities-section mr-tp-20"
+    [ngStyle]="{
+    'background-image': 'url(' + currentAmenityImage + ')'
+  }">
+    <div class="overlay">
+      <h2 class="section-title">Amenities</h2>
+
+      <!-- ✅ Amenity grid (4 per row) -->
+      <div class="amenities-grid">
+        <div
+          class="amenity-card"
+          *ngFor="let amenity of amenities"
+          (click)="changeAmenity(amenity)"
+          [class.active]="amenity.name === currentAmenity.name"
+          [ngStyle]="{
+          'background-image': 'url(' + amenity.image + ')'
+        }">
+          <div class="card-overlay">
+            <h3>{{ amenity.name }}</h3>
+          </div>
+        </div>
+      </div>
+
+      <!-- ✅ Active amenity details -->
+      <div class="amenity-details">
+        <h3>{{ currentAmenity.name }}</h3>
+        <p>{{ currentAmenity.description }}</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Insurance Coverage -->
+  <div id="insurance" class="section insurance-section">
+    <div class="insurance-content">
+      <!-- Left side image -->
+      <div class="insurance-image">
+        <img src="../assets/Insurance/insurance1.jpg"
+          alt="Insurance Coverage" />
+      </div>
+
+      <!-- Right side text -->
+      <div class="insurance-text">
+        <h2>Insurance Coverage</h2>
+        <p>
+          Your wedding day should be filled with joy, not worry. That’s why we
+          provide comprehensive insurance options that protect your event from
+          unexpected situations.
+        </p>
+
+        <ul>
+          <li>💍 Venue & property protection</li>
+          <li>👰 Wedding cancellation & postponement cover</li>
+          <li>🎤 Vendor no-show & service disruption coverage</li>
+          <li>🍽️ Food and catering loss compensation</li>
+          <li>🎁 Gift and decoration damage coverage</li>
+        </ul>
+
+        <button class="learn-more-btn">Learn More</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ✅ Our History -->
+  <div id="history" class="section history-section">
+    <h2 class="text-center mb-5">Our History</h2>
+    <p class="text-center mb-5 subtitle">
+      Our journey of creating unforgettable wedding experiences, one celebration
+      at a time.
+    </p>
+
+    <div class="timeline">
+
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <img src="../assets/History/history1.jpg" alt="Beginning" />
+          <div class="text">
+            <h3>2010 – The Beginning</h3>
+            <p>
+              It all started with a small dream — to bring joy and beauty to
+              every
+              couple’s most special day. Our founders began planning intimate
+              weddings with a personal touch.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <img src="../assets/History/history2.jpg" alt="Expansion" />
+          <div class="text">
+            <h3>2014 – Expanding Our Horizons</h3>
+            <p>
+              As word spread, we expanded our services to grand events and
+              destination weddings, combining creativity with flawless
+              execution.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item left">
+        <div class="timeline-content">
+          <img src="../assets/History/history3.jpg" alt="Recognition" />
+          <div class="text">
+            <h3>2018 – Recognized Excellence</h3>
+            <p>
+              Our dedication to perfection earned us industry awards and
+              hundreds
+              of heartfelt testimonials from happy couples.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="timeline-item right">
+        <div class="timeline-content">
+          <img src="../assets/History/history4.jpg" alt="Present" />
+          <div class="text">
+            <h3>2024 – Creating Timeless Memories</h3>
+            <p>
+              Today, we continue to innovate and elevate event design, blending
+              tradition with modern elegance to craft unforgettable
+              celebrations.
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- ✅ Book With Us -->
+ <div id="book" class="section book-section">
+  <div class="book-container">
+    <!-- LEFT SIDE -->
+    <div class="book-left">
+      <img src="../assets/Bookphoto1.jpg" alt="Book With Us" class="book-image" />
+    </div>
+
+    <!-- RIGHT SIDE -->
+    <div class="book-right">
+      <div class="overlay-text header-block">
+        <h3>You Enjoy The Celebration!</h3>
+        <p>We’ll handle the rest — from décor to coordination, ensuring every detail is perfect.</p>
+      </div>
+
+      
+      <h2>Get The Party Started</h2>
+      <p class="intro">
+        As the premier event planning company in the area, we believe every client
+        is unique — and your event should be too. Let's create something unforgettable!
+      </p>
+
+      <form (ngSubmit)="submitBooking()" #bookingForm="ngForm" class="booking-form">
+        <div class="form-group">
+          <input type="text" name="fullName" ngModel placeholder="Full Name" required />
+          <input type="email" name="email" ngModel placeholder="Email ID" required />
+        </div>
+
+        <div class="form-group">
+          <input type="date" name="startDate" ngModel placeholder="Event Start Date" required />
+          <input type="date" name="endDate" ngModel placeholder="Event End Date" required />
+        </div>
+
+        <div class="form-group">
+          <input type="text" name="venueType" ngModel placeholder="Venue Type" required />
+          <input type="tel" name="mobile" ngModel placeholder="Mobile Number" required />
+        </div>
+
+        <textarea
+          name="message"
+          ngModel
+          placeholder="Your Message"
+          rows="4"
+          class="message-box"
+        ></textarea>
+
+        <button type="submit" class="btn-submit">Submit Now</button>
+      </form>
+    </div>
+  </div>
+</div>
+
+    
+</div>
